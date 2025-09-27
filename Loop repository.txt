@@ -1,0 +1,214 @@
+// HCF and LCM
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      int n1,n2,hcf,lcm;
+      Scanner get = new Scanner(System.in);
+      n1 = get.nextInt();
+      n2 = get.nextInt();
+      int max = (n1>n2)?n1:n2;
+      lcm = max;
+      while(true) {
+        if (lcm%n1==0 && lcm%n2==0) break;
+        lcm++;
+      }
+      while(true) {
+        if(n1%max==0 && n2%max==0) break;
+        max--;
+      }
+      hcf = max;
+      System.out.println(hcf);
+      System.out.println(lcm);
+  }
+}
+
+// Sum of digits
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      int n,sum=0;
+      Scanner get = new Scanner(System.in);
+      n = get.nextInt();
+      while(n!=0) {
+        sum = sum + (n%10);
+        n/=10;
+      }
+      System.out.println(sum);
+  }
+}
+
+// List of even digits
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      int n,rev=0,flag=0,dig=0,rev1;
+      Scanner get = new Scanner(System.in);
+      n = get.nextInt();
+      if (n==0) System.out.println("0");
+      else {
+      while(n!=0) {
+        if((n%10)%2==0) {
+          rev = rev*10 + n%10;
+          flag++;
+        }
+        n/=10;
+      }
+      rev1 = rev;
+      while(rev!=0){
+        dig++;
+        rev/=10;
+      }
+      if (flag==0) System.out.println("-1");
+      else if(rev1==0 && flag>0) {
+        for (int i=0;i<flag;i++) System.out.println("0");
+      }
+      else {
+      while (rev1!=0) {
+        System.out.println(rev1%10);
+        rev1 = rev1/10;
+      }
+      if (dig<flag){
+          for (int i=0;i<(flag-dig);i++) System.out.println("0");
+        }
+      }
+      }
+  }
+}
+
+// Palindrome
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      int n,rev=0,org;
+      Scanner get = new Scanner(System.in);
+      n = get.nextInt();
+      org = n;
+      while(n!=0) {
+        rev = rev*10+n%10;
+        n/=10;
+      }
+      if(org==rev) System.out.println("YES");
+      else System.out.println("NO");
+  }
+}
+
+// Number of zeros
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+     int n,dig=0;
+     Scanner get = new Scanner(System.in);
+     n = get.nextInt();
+     while(n!=0) {
+       if(n%10==0) dig++;
+       n/=10;
+     }
+     System.out.println(dig);
+  }
+}
+
+// Prime numbers between
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      int n1,n2;
+      Scanner get = new Scanner(System.in);
+      n1 = get.nextInt();
+      n2 = get.nextInt(); 
+      for (int i=n1+1; i<n2; i++) {
+        int flag=0;
+        for (int j=2; j<=(i/2); j++) {
+          if(i%j==0) flag++;
+        }
+        if(flag==0) System.out.println(i);
+      }
+  }
+}
+
+// Armstrong
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      int n,dig=0,org,arm=0,org1;
+      Scanner get = new Scanner(System.in);
+      n = get.nextInt();
+      org = n;
+      org1 = n;
+      while (n!=0) {
+        dig++;
+        n/=10;
+      }
+      while (org!=0) {
+        arm = arm + (int) Math.pow(org%10,dig);
+        org/=10;
+      }
+      if (org1 == arm) System.out.println("YES");
+      else System.out.println("NO");
+  }
+}
+
+// Special number(abc=a!+b!+c!. a,b,c are digits of a number)
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      int n,spcl=0,dig,org;
+      Scanner get = new Scanner(System.in);
+      n = get.nextInt();
+      org = n;
+      while(n!=0) {
+        dig = n%10;
+        int fact = 1;
+        for (int i=1;i<=dig;i++) {
+          fact*=i;
+        }
+        spcl = spcl+fact;
+        n/=10;
+      }
+      if (org==spcl) System.out.println("YES");
+      else System.out.println("NO");
+  }
+}
+
+// 100 lines 
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      for (int i=1; i<=100; i++) {
+        if(i%15==0) System.out.println("HelloWorld");
+        else if(i%3==0) System.out.println("Hello");
+        else if (i%5==0)  System.out.println("World");
+        else System.out.println(i);
+      }
+  }
+}
+
+// Mars Number (A mars number is a number if the sum of its digits can be reduced to single digit in even number of steps.)
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+      int n,flag=0,sum =0;
+      Scanner get = new Scanner(System.in);
+      n = get.nextInt();
+      while (n>9) {
+        flag++;
+        sum = 0;
+        while (n!=0) {
+          sum = sum + n%10;
+          n/=10;
+        }
+        n = sum;
+      }
+      if (flag%2==0) System.out.println("YES");
+      else System.out.println("NO");
+  }
+}
